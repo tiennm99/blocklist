@@ -1,0 +1,18 @@
+name: Report a scanner
+description: An IP probing for secret files or admin pages
+labels: [new-entry]
+body:
+  - type: input
+    id: ip
+    attributes:
+      label: IP address
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Paths it requested, how many, and when. Remove your own hostnames and IPs.
+      render: text
+    validations:
+      required: true

@@ -1,0 +1,97 @@
+# Secret-file and admin probe paths. Matching is case-insensitive.
+# Format: <kind> <path>, where kind is one of:
+#   =  the whole path equals it          = /.bash_history
+#   ^  the path starts with it           ^ /.idea/
+#   $  the path ends with it             $ .sql
+#   *  the path contains it anywhere     * /.env
+# Write paths in lowercase. Prefer = and ^ over * and $: they cannot catch a
+# real file deep inside an app (a repo browser, a file share).
+
+# Environment files and VCS metadata
+* /.env
+* /.git/head
+= /.smtp.env
+= /.mail.env
+= /.flaskenv
+
+# Database dumps and backups
+$ .sql
+$ .sql.gz
+$ .bak
+$ .backup
+$ .swp
+$ .old
+$ ~
+
+# Keys and cloud credentials
+$ .pem
+$ .key
+* .tfvars
+* .tfstate
+* /.aws
+* /.ssh
+* id_rsa
+* credentials.
+* /.terraform
+* .s3cfg
+* /.docker
+= /.credentials
+= /.secrets
+= /aws_credentials
+= /aws_credentials.ini
+= /aws-credentials.php
+= /.composer-auth.json
+= /.yarnrc
+^ /.azure/
+^ /.config/
+^ /.continue/
+
+# CI and deploy config
+* /.circleci
+* /.elasticbeanstalk
+= /.drone.yml
+= /azure-pipelines.yml
+= /docker-compose.yml
+= /docker-compose.production.yml
+= /config.prod.ini
+^ /config/secrets
+^ /config/database
+^ /config/aws
+^ /config/settings.inc
+
+# Editor and tool state
+* /.dbeaver
+^ /.idea/
+^ /.vscode/
+= /.ftpconfig
+= /.ds_store
+
+# Shell and database history
+= /.bash_history
+= /.zsh_history
+= /.sh_history
+= /.mysql_history
+= /.psql_history
+= /.python_history
+= /.irb_history
+
+# Logs
+= /debug.log
+= /error.log
+= /error_log
+= /access.log
+= /logs/access.log
+= /logs/error.log
+= /firebase-debug.log
+= /storage/logs/laravel.log
+
+# Server and framework admin endpoints
+* wp-config
+* phpinfo
+* /actuator/
+= /info.php
+= /server-status
+= /server-info
+= /.htpasswd
+= /redis.conf
+^ /_ignition/

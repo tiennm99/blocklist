@@ -1,0 +1,17 @@
+name: False positive
+description: An IP or path in the list that should not be blocked
+labels: [false-positive]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: The IP or path, as written in the list.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why it is legitimate
+    validations:
+      required: true

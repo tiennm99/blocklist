@@ -1,0 +1,24 @@
+{
+  "name": "blocklist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vulnerability-scanner IPs and secret-file probe paths, with a sync to a Cloudflare WAF",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "validate": "node src/validate-cli.js",
+    "sync": "node --env-file-if-exists=.env src/sync-cli.js",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsdoc": "^65.8.5",
+    "globals": "^17.15.0",
+    "vitest": "^5.1.2"
+  }
+}
